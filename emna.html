@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre Histoire ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Georgia,serif;
+background:linear-gradient(135deg,#160008,#650018,#a00032);
+color:white;text-align:center;min-height:100vh;
+overflow-x:hidden
+}
+
+header{padding:25px;color:#ffb6c8;font-size:27px}
+
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px}
+
+button{
+background:#c90045;color:white;border:1px solid #ff9bb8;
+border-radius:25px;padding:12px 20px;cursor:pointer;
+font-size:15px;transition:.3s
+}
+
+button:hover{background:#ff174f;transform:scale(1.07)}
+
+.page{display:none;min-height:70vh;padding:25px 15px;animation:appear .8s}
+.page.active{display:block}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+h1{color:#ffb6c8;font-size:35px;margin:25px 0}
+h2{color:#ffb6c8;font-size:23px}
+p{font-size:18px;line-height:1.8}
+
+.heart{font-size:85px;margin:25px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+
+.counter{
+background:rgba(255,255,255,.09);
+border:1px solid #ff9bb8;border-radius:20px;
+padding:22px 12px;max-width:550px;margin:30px auto;
+box-shadow:0 0 20px #ff174f
+}
+
+#timeTogether{color:white;font-size:21px;line-height:2;margin-top:15px}
+.counter-label{color:#ffb6c8;font-size:14px}
+
+.gallery{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:15px;max-width:650px;margin:30px auto
+}
+
+.gallery img{
+width:100%;height:210px;object-fit:cover;
+border:3px solid #ff9bb8;border-radius:15px;
+box-shadow:0 0 15px #ff174f
+}
+
+.letter{
+background:#fff0f4;color:#720020;
+max-width:650px;margin:25px auto;padding:30px 20px;
+border-radius:15px;box-shadow:0 0 30px #ff6c99;
+min-height:250px
+}
+
+#message{white-space:pre-line;font-size:19px;line-height:1.9}
+
+.floating{
+position:fixed;bottom:-30px;
+animation:floatUp 6s linear forwards;pointer-events:none
+}
+
+@keyframes floatUp{
+to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+footer{padding:25px;color:#ffb6c8}
+
+@media(max-width:450px){
+h1{font-size:29px}
+.gallery img{height:160px}
+#timeTogether{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>❤️ Notre Histoire ❤️</header>
+
+<nav>
+<button onclick="showPage('home')">Accueil</button>
+<button onclick="showPage('photos')">Nos photos 📸</button>
+<button onclick="showPage('letter')">Ma lettre 💌</button>
+</nav>
+
+<section id="home" class="page active">
+
+<div class="heart">❤️</div>
+
+<h1>Bienvenue mon amour</h1>
+
+<p>
+Ce petit univers est créé spécialement pour toi.<br>
+Chaque seconde avec toi est un cadeau.
+</p>
+
+<div class="counter">
+<h2>❤️ Depuis le début de nous deux ❤️</h2>
+<div id="timeTogether">Chargement...</div>
+<div class="counter-label">
+Chaque seconde est un souvenir avec toi.
+</div>
+</div>
+
+<button onclick="showPage('letter')">Ouvre ton cadeau 💝</button>
+
+</section>
+
+<section id="photos" class="page">
+
+<h1>Nos beaux souvenirs 📸</h1>
+
+<p>Chaque photo raconte une histoire ❤️</p>
+
+<div class="gallery">
+<img src="c:\Users\men\Downloads\71140572-5305-4142-a137-64a23b0533ed.jpeg" alt="Photo 1">
+<img src="c:\Users\men\Downloads\83d169df-051b-4fd4-82ec-9dcfc16690cc (1).jpeg" alt="Photo 2">
+<img src="c:\Users\men\Downloads\c000baba-68d0-42e8-82a6-2cbcc029e572.jpeg" alt="Photo 3">
+<img src="c:\Users\men\Downloads\7ceee8f2-350a-4bc5-a167-79ab877ad13b.jpg" alt="Photo 4">
+</div>
+
+</section>
+
+<section id="letter" class="page">
+
+<h1>Une lettre pour toi 💌</h1>
+
+<div class="letter">
+<div id="message"></div>
+</div>
+
+<button onclick="writeMessage()">Relire ma lettre ❤️</button>
+
+</section>
+
+<footer>Fait avec amour ❤️ Rien que pour toi.</footer>
+
+<script>
+
+// DATE DE DEBUT DE VOTRE RELATION
+const startDate = new Date("2026-06-14T06:00:00");
+
+function updateCounter(){
+
+const now = new Date();
+const diff = now - startDate;
+const element = document.getElementById("timeTogether");
+
+if(diff < 0){
+element.textContent="Notre histoire commence bientôt ❤️";
+return;
+}
+
+const days=Math.floor(diff/86400000);
+const hours=Math.floor(diff/3600000)%24;
+const minutes=Math.floor(diff/60000)%60;
+const seconds=Math.floor(diff/1000)%60;
+
+element.innerHTML=
+`${days} jours ❤️<br>
+${hours} heures : ${minutes} minutes : ${seconds} secondes`;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+function showPage(id){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+if(id==="letter") writeMessage();
+}
+
+const loveMessage=`Mon amour ❤️
+
+Je veux juste te dire que tu occupes
+une place très spéciale dans mon cœur.
+
+Ton sourire, ta présence et chaque moment
+passé avec toi rendent ma vie plus belle.
+
+Je ne promets pas d'être parfait,
+mais je promets de faire de mon mieux
+pour te voir heureuse.
+
+Je veux continuer à construire
+notre histoire, profiter de chaque instant
+et créer encore mille souvenirs avec toi.
+
+Je t'aime plus que les mots ne peuvent le dire.
+
+Pour toujours, avec amour ❤️`;
+
+let timer;
+
+function writeMessage(){
+
+clearInterval(timer);
+let i=0;
+
+const element=document.getElementById("message");
+element.textContent="";
+
+timer=setInterval(()=>{
+
+element.textContent+=loveMessage.charAt(i);
+i++;
+
+if(i>=loveMessage.length){
+clearInterval(timer);
+}
+
+},55);
+}
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+heart.className="floating";
+heart.textContent=["❤️","💕","💖","💗","💘"][Math.floor(Math.random()*5)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
